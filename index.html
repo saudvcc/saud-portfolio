@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>سعود بن فهد | مصور وصانع محتوى فيديو</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="#top" data-name></a>
+  <nav><a href="#about" data-i18n="about">النبذة</a><a href="#selected" data-i18n="navSel">أعمالي</a><a href="#gallery" data-i18n="navGal">المعرض</a></nav>
+  <button class="music" id="music" type="button" aria-pressed="false" hidden><i aria-hidden="true"><b></b><b></b><b></b></i></button>
+  <button class="lang" id="lang" type="button">English</button>
+  <a class="pill" href="#contact" data-i18n="contact">تواصل</a>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <video id="heroVideo" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video>
+    <div class="hero-text">
+      <h1 data-name></h1>
+      <p data-role></p>
+      <a class="pill big" href="#selected" data-i18n="watch">شاهد أعمالي</a>
+    </div>
+    <button class="hero-pause" id="heroPause" type="button">إيقاف الحركة</button>
+    <span class="demo-tag" id="heroDemo" data-i18n="heroDemo" hidden>فيديو افتتاحي تجريبي</span>
+  </section>
+
+  <section class="about" id="about">
+    <div class="about-side">
+      <h2 data-i18n="about">النبذة</h2>
+      <img id="photo" alt="" width="720" height="936" loading="lazy" hidden>
+    </div>
+    <div id="bio"></div>
+  </section>
+
+  <section class="stage" id="selected" aria-roledescription="carousel" aria-label="الأعمال المختارة">
+    <h2 data-i18n="selected">الأعمال المختارة</h2>
+    <div class="deck-wrap">
+      <button class="arrow prev" id="prev" type="button" aria-label="العمل السابق"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      <div class="deck" id="deck" tabindex="0"></div>
+      <button class="arrow next" id="next" type="button" aria-label="العمل التالي"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="caption" id="caption" aria-live="polite"><h3></h3><p></p></div>
+    </div>
+    <button class="pill" id="play" type="button" data-i18n="play">شغّل المقطع</button>
+    <div class="ticks" id="ticks"></div>
+  </section>
+
+  <section class="gallery" id="gallery">
+    <h2 data-i18n="gallery">معرض الفيديوهات</h2>
+    <div class="filters" id="filters" role="group" aria-label="تصفية حسب المجال"></div>
+    <p class="count" id="count" aria-live="polite"></p>
+    <div class="grid" id="grid"></div>
+    <button class="pill big ghost" id="more" type="button" data-i18n="more">عرض المزيد</button>
+  </section>
+
+  <section class="contact" id="contact">
+    <h2 data-i18n="cta">عندك فكرة تبي تحوّلها لفيديو خلّنا نتكلم</h2>
+    <div class="links" id="links"></div>
+    <p class="hint" id="hint" aria-live="polite"></p>
+  </section>
+</main>
+<footer><span data-i18n="rights"></span><a href="#top" data-i18n="top">للأعلى</a></footer>
+
+<audio id="bgm" loop preload="auto"></audio>
+
+<dialog id="player" aria-labelledby="pTitle">
+  <div class="p-top"><span id="pPos"></span><button type="button" id="pClose" data-i18n="close">إغلاق ✕</button></div>
+  <div class="p-screen" id="pScreen"></div>
+  <div class="p-bottom">
+    <button class="arrow" id="pPrev" type="button" aria-label="المقطع السابق"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    <div class="p-info"><h3 id="pTitle"></h3><p class="p-cat" id="pCat"></p><p id="pDesc"></p><p id="pExtra"></p></div>
+    <button class="arrow" id="pNext" type="button" aria-label="المقطع التالي"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  </div>
+</dialog>
+
+<script src="fonts.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
